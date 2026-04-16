@@ -9,11 +9,11 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import {
-  ActivityIndicator,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
+    ActivityIndicator,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
 } from 'react-native';
 
 export default function Profile() {
@@ -88,7 +88,7 @@ export default function Profile() {
         </View>
 
         <RecentDestinations destinations={recentDestinations} />
-        <FriendsList buddies={travelBuddies} />
+        <FriendsList buddies={travelBuddies} onPressMore={() => router.push('/connections')} />
 
         <View style={styles.logoutContainer}>
           <TouchableOpacity

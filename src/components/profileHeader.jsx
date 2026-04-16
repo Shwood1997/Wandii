@@ -1,11 +1,10 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 import { moderateScale } from "react-native-size-matters";
 
 export default function ProfileHeader({
   user,
   stats,
   initials,
-  onPressSettings,
 }) {
   const name = [user?.first_name, user?.last_name].filter(Boolean).join(" ").trim();
   const username = user?.username || "";
@@ -20,9 +19,6 @@ export default function ProfileHeader({
 
         {/* settings button */}
         <View style={styles.sideWrapperRight}>
-          <TouchableOpacity onPress={onPressSettings} style={styles.settingsButton}>
-            <Text style={styles.settingsIcon}>⋯</Text>
-          </TouchableOpacity>
         </View>
       </View>
 
@@ -117,17 +113,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  settingsButton: {
-    padding: 6,
-  },
-
-  settingsIcon: {
-    fontSize: 26,
-    color: "#444",
-  },
-
   profileContent: {
-    marginTop: -15,
+    marginTop: 10,
   },
 
   avatarRow: {
